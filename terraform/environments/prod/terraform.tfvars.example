@@ -1,0 +1,21 @@
+# Production Environment Variables
+# Copy this file to terraform.tfvars and update with your values
+# ⚠️  WARNING: This is for PRODUCTION - double-check all values!
+
+aws_region = "us-east-1"
+
+# Container Image Configuration (REQUIRED)
+# Build and push container image first: ./scripts/build_and_push_container.sh
+container_image_uri = "123456789012.dkr.ecr.us-east-1.amazonaws.com/cortexone-agent:latest"
+
+# Ollama Configuration (Use production endpoint)
+ollama_base_url = "https://ollama.example.com"  # Replace with production Ollama URL
+ollama_model    = "llama3.2"
+
+# CORS Configuration (Restrictive for production)
+# Only allow your production frontend domain
+cors_origins = [
+  "https://app.example.com",  # Replace with your production domain
+  "https://www.example.com"   # Add additional domains as needed
+]
+

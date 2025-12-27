@@ -1,0 +1,34 @@
+<div class="app-container">
+  <header class="app-header">
+    <h1>🤖 CortexOne Agent</h1>
+    <p>Intelligent document Q&A system</p>
+  </header>
+
+  <nav class="app-nav">
+    <button 
+      class="nav-btn" 
+      [class.active]="activeTab === 'chat'"
+      (click)="setActiveTab('chat')">
+      💬 Chat
+    </button>
+    <button 
+      class="nav-btn" 
+      [class.active]="activeTab === 'upload'"
+      (click)="setActiveTab('upload')">
+      📄 Upload Documents
+    </button>
+    <button 
+      class="nav-btn" 
+      [class.active]="activeTab === 'documents'"
+      (click)="setActiveTab('documents')">
+      📚 Document Management
+    </button>
+  </nav>
+
+  <main class="app-main">
+    <app-chat *ngIf="activeTab === 'chat'"></app-chat>
+    <app-document-upload *ngIf="activeTab === 'upload'"></app-document-upload>
+    <app-document-management *ngIf="activeTab === 'documents'"></app-document-management>
+  </main>
+</div>
+

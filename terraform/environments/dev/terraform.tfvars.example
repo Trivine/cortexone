@@ -1,0 +1,13 @@
+# Development Environment Variables
+# Copy this file to terraform.tfvars and update with your values
+
+aws_region = "us-east-1"
+
+# Container Image Configuration (REQUIRED)
+# Build and push container image first: ./scripts/build_and_push_container.sh
+container_image_uri = "123456789012.dkr.ecr.us-east-1.amazonaws.com/cortexone-agent:latest"
+
+# Ollama Configuration
+ollama_base_url = "http://localhost:11434"
+ollama_model    = "llama3.2"
+

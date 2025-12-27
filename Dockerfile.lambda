@@ -1,0 +1,40 @@
+# Dockerfile for AWS Lambda Container Image
+FROM public.ecr.aws/lambda/python:3.11
+
+# Set working directory
+WORKDIR ${LAMBDA_TASK_ROOT}
+
+# Install build dependencies for packages that need compilation (numpy, scipy, etc.)
+RUN yum install -y \
+    gcc \
+    gcc-c++ \
+    gcc-gfortran \
+    python3-devel \
+    && yum clean all
+
+# Copy requirements first (for better caching)
+COPY requirements.txt ${LAMBDA_TASK_ROOT}
+
+# Upgrade pip first
+RUN pip install --upgrade pip setuptools wheel
+
+# Install dependencies
+# Install numpy 1.x first to satisfy dependency constraints before other packages
+# This prevents scikit-learn and other packages from trying to install numpy 2.x
+RUN pip install --no-cache-dir "numpy<2.0,>=1.21.0" --target "${LAMBDA_TASK_ROOT}"
+
+# Install remaining dependencies
+# Pip will prefer pre-built wheels when available, but allow source builds when needed
+# Build tools are installed above, so packages can compile if necessary
+RUN pip install --no-cache-dir -r requirements.txt --target "${LAMBDA_TASK_ROOT}"
+
+# Optional: Remove build dependencies to reduce image size (but keep python3-devel)
+# RUN yum remove -y gcc gcc-c++ gcc-gfortran && yum clean all
+
+# Copy application source code
+COPY src ${LAMBDA_TASK_ROOT}/src/
+COPY src/lambda_handler.py ${LAMBDA_TASK_ROOT}/
+
+# Set the CMD to your handler
+CMD [ "lambda_handler.lambda_handler" ]
+

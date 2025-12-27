@@ -1,0 +1,66 @@
+<div class="management-container">
+  <div class="card">
+    <h2>📚 Document Database</h2>
+    <p class="subtitle">View and manage your uploaded documents</p>
+
+    <div class="filter-section">
+      <label for="filterType">Filter by Document Type:</label>
+      <select 
+        id="filterType" 
+        class="form-control" 
+        [(ngModel)]="selectedType"
+        (change)="onTypeChange()">
+        <option value="all">All Types</option>
+        <option *ngFor="let type of documentTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+    </div>
+
+    <div class="spinner-container" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Loading document summary...</p>
+    </div>
+
+    <div class="alert alert-error" *ngIf="error">
+      <strong>Error:</strong> {{ error }}
+    </div>
+
+    <div *ngIf="!loading && !error">
+      <div *ngIf="hasDocuments(); else noDocuments">
+        <div *ngFor="let entry of getSummaryEntries()" class="document-type-section">
+          <h3>{{ entry.type }} Documents</h3>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value">{{ entry.data.total_chunks }}</div>
+              <div class="stat-label">Total Chunks</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">{{ entry.data.unique_documents }}</div>
+              <div class="stat-label">Unique Documents</div>
+            </div>
+          </div>
+          
+          <div class="sources-section" *ngIf="entry.data.sources.length > 0">
+            <h4>Uploaded Documents:</h4>
+            <ul class="sources-list">
+              <li *ngFor="let source of entry.data.sources">
+                <span class="file-icon">📄</span>
+                {{ source }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noDocuments>
+        <div class="no-documents">
+          <p class="icon">📭</p>
+          <h3>No documents found</h3>
+          <p>Upload some documents to get started!</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>
+

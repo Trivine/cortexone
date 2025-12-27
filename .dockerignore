@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+venv/
+lambda_venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific
+lambda_package/
+terraform/
+docs/
+frontend/
+scripts/
+*.md
+.git/
+.gitignore
+
+# AWS
+.aws/
+
+# Other
+*.log
+.DS_Store
+

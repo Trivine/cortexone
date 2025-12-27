@@ -1,0 +1,90 @@
+<div class="chat-container">
+  <div class="chat-header card">
+    <h2>💬 Chat with Your Documents</h2>
+    <div class="chat-controls">
+      <div class="control-group">
+        <label for="documentType">Document Context:</label>
+        <select 
+          id="documentType" 
+          class="form-control" 
+          [(ngModel)]="documentType"
+          [disabled]="isLoading">
+          <option *ngFor="let type of documentTypes" [value]="type">
+            {{ type }}
+          </option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="nResults">Retrieval Count:</label>
+        <input 
+          type="number" 
+          id="nResults"
+          class="form-control" 
+          [(ngModel)]="nResults"
+          min="1" 
+          max="10"
+          [disabled]="isLoading">
+      </div>
+      <button 
+        class="btn btn-secondary" 
+        (click)="clearChat()"
+        [disabled]="isLoading">
+        Clear Chat
+      </button>
+    </div>
+  </div>
+
+  <div class="chat-messages card" #chatContainer>
+    <div 
+      *ngFor="let message of messages" 
+      class="message"
+      [class.user-message]="message.role === 'user'"
+      [class.assistant-message]="message.role === 'assistant'">
+      <div class="message-header">
+        <strong>{{ message.role === 'user' ? 'You' : 'Assistant' }}</strong>
+        <span class="timestamp">{{ message.timestamp | date:'MMM d, h:mm a' }}</span>
+      </div>
+      <div class="message-content">{{ message.content }}</div>
+      <div class="message-sources" *ngIf="message.sources && message.sources.length > 0">
+        <details>
+          <summary>📎 Sources ({{ message.sources.length }})</summary>
+          <ul>
+            <li *ngFor="let source of message.sources">{{ source }}</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    <div class="message assistant-message" *ngIf="isLoading">
+      <div class="message-content">
+        <div class="typing-indicator">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-error" *ngIf="error">
+    <strong>Error:</strong> {{ error }}
+  </div>
+
+  <div class="chat-input-container card">
+    <div class="input-group">
+      <textarea 
+        class="form-control chat-input" 
+        [(ngModel)]="question"
+        placeholder="Ask a question about your documents..."
+        rows="3"
+        (keydown)="onEnterKey($event)"
+        [disabled]="isLoading"></textarea>
+      <button 
+        class="btn btn-primary send-btn"
+        (click)="sendMessage()"
+        [disabled]="!question.trim() || isLoading">
+        Send
+      </button>
+    </div>
+  </div>
+</div>
+
